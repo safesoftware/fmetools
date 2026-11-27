@@ -560,7 +560,8 @@ class ConstraintSearchTypes(Enum):
     METADATA = auto()
     GET_VERSION_LIST = auto()
     GET_HISTORICAL_VERSION_LIST = auto()
-    SPATIAL_INTERSECTION = auto()
+    SPATIAL_INTERACTION = auto()
+    INTERACTION = auto()
 
     PROP_PERSISTENT_CACHE_LOADED = auto()
     PROP_PERSISTENT_CACHE_FEATURES_LOADED = auto()
