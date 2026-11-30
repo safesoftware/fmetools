@@ -1,5 +1,9 @@
 # fmetools changes
 
+## 0.14.3
+
+- `fmetools.plugins.FMESimplifiedReader`: Add support for `fme_spatial_interaction` and `fme_interaction` constraint types. (FMEENGINE-100603)
+
 ## 0.14.2
 
 - CIB and code inspection fixes.
