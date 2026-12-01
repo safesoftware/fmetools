@@ -290,6 +290,13 @@ class Directives(dict):
         directive_defaults: Optional[Dict] = None,
     ):
         super().__init__()
+
+        # automatically add the MAX_FEATURES / MAX_FEATURES_PER_FEATURE_TYPE directives
+        # which are populated by FME
+        for max_feature_directive in ["MAX_FEATURES", "MAX_FEATURES_PER_FEATURE_TYPE"]:
+            directive_names.add(max_feature_directive)
+            directive_defaults[max_feature_directive] = "INTEGER"
+
         self.names = directive_names
         if directive_gui_types is None:
             directive_gui_types = {}
