@@ -374,7 +374,9 @@ class FMESimplifiedReader(FMEReader):
             ]
 
         max_features_read = int(self._directives["MAX_FEATURES"])
-        max_features_per_feature_type = int(self._directives["MAX_FEATURES_PER_FEATURE_TYPE"])
+        max_features_per_feature_type = int(
+            self._directives["MAX_FEATURES_PER_FEATURE_TYPE"]
+        )
         if max_features_read and max_features_read < max_features_per_feature_type:
             # cap max_features_per_feature_type using the max_features_read value
             max_features_per_feature_type = max_features_read
@@ -401,14 +403,14 @@ class FMESimplifiedReader(FMEReader):
             yield from self.data_features_for_feature_type_generator(
                 feature_type_info,
                 def_line_only,
-                max_features=max_features_per_feature_type
+                max_features=max_features_per_feature_type,
             )
 
     def data_features_for_feature_type_generator(
         self,
         feature_type_info: FeatureTypeInfo,
         def_line_only: bool,
-        max_features:Optional[int]=None,
+        max_features: Optional[int] = None,
         **kwargs,
     ) -> Generator[FMEFeature, None, None]:
         """
