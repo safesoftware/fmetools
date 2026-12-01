@@ -1,5 +1,9 @@
 # fmetools changes
 
+## 0.15.0
+
+- `fmetools.plugins.FMESimplifiedReader`: Expose the "Max Features to Read (Per Feature Type)" parameter values to the reader during runtime. (FMEENGINE-100320)
+
 ## 0.14.3
 
 - `fmetools.plugins.FMESimplifiedReader`: Add support for `fme_spatial_interaction` and `fme_interaction` constraint types. (FMEENGINE-100603)
