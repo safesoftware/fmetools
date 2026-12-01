@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import fme
+import pytest
 from fmeobjects import FMEFeature
 
 from fmetools.plugins import (
@@ -16,6 +17,34 @@ class MockReader(FMESimplifiedReader):
 
     def readSchema(self):
         return None
+
+
+@pytest.mark.parametrize(
+    "max_features,max_features_per_feature_type,expected",
+    [
+        (0, 0, None),
+        (0, 7, 7),
+        (7, 0, 7),
+        (5, 10, 5),
+        (10, 5, 5),
+        (5, 5, 5),
+    ],
+)
+def test_reader_max_features(max_features, max_features_per_feature_type, expected):
+    """The reader caps ``max_features`` using MAX_FEATURES and MAX_FEATURES_PER_FEATURE_TYPE."""
+    with patch("pluginbuilder.FMEMappingFile") as mf, MockReader("T", "K", mf) as rdr:
+        rdr._directives = {
+            "MAX_FEATURES": max_features,
+            "MAX_FEATURES_PER_FEATURE_TYPE": max_features_per_feature_type,
+        }
+        rdr._feature_types = ["A", "B"]
+        with patch.object(
+            rdr, "data_features_for_feature_type_generator", return_value=iter(())
+        ) as mock_gen:
+            list(rdr.read_features_generator())
+        assert mock_gen.call_count == 2
+        for call in mock_gen.call_args_list:
+            assert call.kwargs["max_features"] == expected
 
 
 def test_reader():
