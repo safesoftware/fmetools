@@ -377,7 +377,10 @@ class FMESimplifiedReader(FMEReader):
         max_features_per_feature_type = int(
             self._directives["MAX_FEATURES_PER_FEATURE_TYPE"]
         )
-        if max_features_read and max_features_read < max_features_per_feature_type:
+        if max_features_read and (
+            not max_features_per_feature_type
+            or max_features_read < max_features_per_feature_type
+        ):
             # cap max_features_per_feature_type using the max_features_read value
             max_features_per_feature_type = max_features_read
         if not max_features_per_feature_type:
