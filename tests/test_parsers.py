@@ -10,6 +10,7 @@ from fmetools.parsers import (
     ConstraintSearchTypes,
     ConstraintsProperties,
     Directives,
+    MappingFileDirectiveType,
     _parse_raw_attr_type,
     parse_def_line,
 )
@@ -91,6 +92,24 @@ def test_directives(directive_names, directive_types_raw, directive_defaults_raw
         )
         # should have some default defined
         assert name in directives.directive_defaults
+
+    # MAX_FEATURES / MAX_FEATURES_PER_FEATURE_TYPE are always added as numeric directives
+    for name in ["MAX_FEATURES", "MAX_FEATURES_PER_FEATURE_TYPE"]:
+        assert name in directives.names
+        assert (
+            directives.directive_types[name] == MappingFileDirectiveType.NUMERIC.value
+        )
+
+
+def test_directives_max_features():
+    directives = Directives({"FOO"})
+    assert directives.names == {"FOO", "MAX_FEATURES", "MAX_FEATURES_PER_FEATURE_TYPE"}
+    for name in ["MAX_FEATURES", "MAX_FEATURES_PER_FEATURE_TYPE"]:
+        assert (
+            directives.directive_types[name] == MappingFileDirectiveType.NUMERIC.value
+        )
+        # unset means unlimited
+        assert directives.directive_defaults[name] == 0
 
 
 @given(

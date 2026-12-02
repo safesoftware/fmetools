@@ -373,6 +373,19 @@ class FMESimplifiedReader(FMEReader):
                 feature.getFeatureType() for feature in self.feature_types_generator()
             ]
 
+        max_features_read = int(self._directives["MAX_FEATURES"])
+        max_features_per_feature_type = int(
+            self._directives["MAX_FEATURES_PER_FEATURE_TYPE"]
+        )
+        if max_features_read and (
+            not max_features_per_feature_type
+            or max_features_read < max_features_per_feature_type
+        ):
+            # cap max_features_per_feature_type using the max_features_read value
+            max_features_per_feature_type = max_features_read
+        if not max_features_per_feature_type:
+            max_features_per_feature_type = None
+
         for feature_type in self._feature_types:
             # when the format parameter `ATTRIBUTE_READING` has the value `DEFLINE` in the metafile
             # and `fme_attribute_reading` is set to `defined`, the format should only set
@@ -393,12 +406,14 @@ class FMESimplifiedReader(FMEReader):
             yield from self.data_features_for_feature_type_generator(
                 feature_type_info,
                 def_line_only,
+                max_features=max_features_per_feature_type,
             )
 
     def data_features_for_feature_type_generator(
         self,
         feature_type_info: FeatureTypeInfo,
         def_line_only: bool,
+        max_features: Optional[int] = None,
         **kwargs,
     ) -> Generator[FMEFeature, None, None]:
         """
@@ -409,8 +424,13 @@ class FMESimplifiedReader(FMEReader):
         The ``def_line_only`` parameter should only be honoured if
         the metafile contains the line ``FORMAT_PARAMETER ATTRIBUTE_READING DEFLINE``.
 
+        FME will cap the features returned to honour the max_features parameter, so
+        implementing handling is not necessary, but it is recommended if querying for features
+        or generating features is an expensive operation.
+
         :param feature_type_info: name, user attributes, and parameters for the feature type
         :param def_line_only: True if only the output attributes on the user schema should be set on the output feature
+        :param max_features: if specified, the maximum number of features which the reader should return for this feature type
         """
         pass
 
