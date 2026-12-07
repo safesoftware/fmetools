@@ -1,5 +1,10 @@
 # fmetools changes
 
+## Unreleased
+
+- `fmetools.paramparsing.TransformerParameterParser.set_all()`:
+  skip `___XF_VERSION` attribute, to avoid a warning in FME 2027.1. (FMEENGINE-104189)
+
 ## 0.15.0
 
 - `fmetools.plugins.FMESimplifiedReader`: Expose the "Max Features to Read (Per Feature Type)" parameter values to the reader during runtime. (FMEENGINE-100320)

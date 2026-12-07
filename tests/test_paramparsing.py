@@ -1,6 +1,7 @@
 # type: ignore [reportPossiblyUnboundVariable]
 import inspect
 from enum import Enum
+from unittest.mock import Mock
 
 import fmeobjects
 import hypothesis.strategies as st
@@ -371,6 +372,24 @@ def test_partial_params_on_feature(creator, set_all_kwargs):
     assert creator.set_all(f, **set_all_kwargs)
     assert creator["NUM"] == 10  # Deserialized to int
     assert creator["CRE_ATTR"] == "_creation_instance"  # Default value
+
+
+def test_set_all_version_attribute(creator):
+    """
+    When setting parameters by attribute prefix, skip the version attribute,
+    because it's not actually a parameter defined on the transformer. (FMEENGINE-104189)
+    """
+    creator.xformer = Mock(spec=fmeobjects.FMETransformer)
+    creator.xformer.setParameterValues.return_value = True
+    feature = build_feature("foo", {"___XF_NUM": "10", "___XF_VERSION": 6})
+    assert creator.set_all(feature)
+    creator.xformer.setParameterValues.assert_called_once_with({"___XF_NUM": "10"})
+
+    creator.xformer.setParameterValues.reset_mock()
+    assert creator.set_all(
+        feature, param_attr_prefix=None, param_attr_names=["___XF_VERSION"]
+    )  # Accepted when explicitly named.
+    creator.xformer.setParameterValues.assert_called_once_with({"___XF_VERSION": 6})
 
 
 def test_partial_params_cache_staleness(creator):
