@@ -1,6 +1,6 @@
 # fmetools changes
 
-## Unreleased
+## 0.15.1
 
 - `fmetools.paramparsing.TransformerParameterParser.set_all()`:
   skip `___XF_VERSION` attribute, to avoid a warning in FME 2027.1. (FMEENGINE-104189)
