@@ -34,6 +34,7 @@ dev = [
     "fme-packager>=1.14.0",
 ]
 docs = [
+    "dukpy==0.5.1",  # Transitive dep of pypac; pinned for docs CI.
     "pypac>=0.19.0",
     "sphinx>=7.4.7",
     "sphinx-rtd-theme>=3.1.0",
