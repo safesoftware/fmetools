@@ -310,7 +310,7 @@ class TransformerParameterParser:
             Prefix for the internal attributes of transformer parameters.
             The default is the prefix used by the FME SDK Guide examples.
             When ``src`` is a feature, all attributes on the feature that start with this prefix
-            are collected as transformer parameters.
+            are collected as transformer parameters, except for ``<prefix>VERSION``.
             Ignored when ``src`` is not a feature. Set to ``None`` to disable prefixing.
         :param param_attr_names:
             Internal attribute names of transformer parameters.
@@ -336,6 +336,7 @@ class TransformerParameterParser:
                 name
                 for name in src.getAllAttributeNames()
                 if name.startswith(param_attr_prefix)
+                and name != f"{param_attr_prefix}VERSION"
             )
 
         # FUTURE: FMETransformer can return the names of constant parameters,
